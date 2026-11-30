@@ -7,12 +7,7 @@ import { restApiPageOrder, restApiPages } from "../data/restApiPages";
 export default function RestApi({ setPage }) {
     const [hoveredCard, setHoveredCard] = useState(null);
 
-    const clockedPages = new Set(
-        restApiPageOrder.slice(
-            restApiPageOrder.indexOf("rest_resources"),
-            restApiPageOrder.indexOf("rest_links") + 1
-        )
-    );
+    const clockedPages = new Set(["rest_links"]);
 
     const cards = [
         {
