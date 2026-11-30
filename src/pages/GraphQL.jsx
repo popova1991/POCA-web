@@ -7,6 +7,8 @@ import { graphqlPageOrder, graphqlPages } from "../data/graphqlPages";
 export default function GraphQL({ setPage }) {
     const [hoveredCard, setHoveredCard] = useState(null);
 
+    const clockedPages = new Set(graphqlPageOrder);
+
     const cards = [
         {
             image: dogImg,
@@ -18,6 +20,7 @@ export default function GraphQL({ setPage }) {
             title: graphqlPages[key].title,
             page: key,
             clickable: true,
+            inProgress: clockedPages.has(key),
         })),
     ];
 
@@ -54,6 +57,16 @@ export default function GraphQL({ setPage }) {
                             onMouseEnter={() => setHoveredCard(index)}
                             onMouseLeave={() => setHoveredCard(null)}
                         >
+                            {card.inProgress && (
+                                <span
+                                    className="card-status-clock"
+                                    title="Статья в работе"
+                                    aria-label="Статья в работе"
+                                >
+                                    🕐
+                                </span>
+                            )}
+
                             {card.image && (
                                 <img
                                     src={
