@@ -4091,6 +4091,64 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
 }
 
+.swagger-task-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 18px;
+}
+
+.swagger-task-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  flex: 1;
+}
+
+.swagger-task-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 14px;
+
+  background: var(--bg-main);
+  border: 1px solid var(--border-medium);
+  border-radius: 10px;
+
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.swagger-task-tab:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.swagger-task-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.swagger-task-tab.done:not(.active) {
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #059669;
+}
+
+.swagger-task-tab-check {
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .swagger-task-head {
   display: flex;
   align-items: center;
@@ -4131,6 +4189,22 @@ body {
   color: var(--accent);
 }
 
+.swagger-task-meta {
+  display: grid;
+  gap: 4px;
+
+  margin-bottom: 12px;
+}
+
+.swagger-task-meta .swagger-task-text,
+.swagger-task-subtitle {
+  margin-bottom: 0;
+}
+
+.swagger-task-subtitle {
+  margin-bottom: 8px;
+}
+
 .swagger-task-list {
   margin: 0 0 20px;
   padding-left: 20px;
@@ -4138,6 +4212,25 @@ body {
   color: var(--text-main);
   font-size: 15px;
   line-height: 1.7;
+}
+
+.swagger-task-criteria {
+  margin: 0 0 20px;
+
+  padding: 12px 14px;
+
+  background: var(--bg-main);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.swagger-task-criteria strong,
+.swagger-task-meta strong {
+  color: var(--text-main);
 }
 
 .swagger-task-actions {
@@ -4495,6 +4588,10 @@ body {
 
 [data-theme="dark"] .swagger-badge-pass {
   background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+[data-theme="dark"] .swagger-task-tab.done:not(.active) {
   color: #34d399;
 }
 

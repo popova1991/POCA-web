@@ -7,7 +7,9 @@ import { graphqlPageOrder, graphqlPages } from "../data/graphqlPages";
 export default function GraphQL({ setPage }) {
     const [hoveredCard, setHoveredCard] = useState(null);
 
-    const clockedPages = new Set(graphqlPageOrder);
+    const clockedPages = new Set(
+        graphqlPageOrder.filter((key) => key !== "graphql_playground")
+    );
 
     const cards = [
         {
