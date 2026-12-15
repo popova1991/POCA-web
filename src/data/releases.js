@@ -4,6 +4,18 @@
 
 export const releases = [
   {
+    id: "2026-12-15-swagger",
+    date: "2026-12-15",
+    title: "У нас обновления",
+    items: [
+      {
+        icon: "🔌",
+        text: "Появился новый раздел «Swagger»: интерактивный редактор OpenAPI-спецификаций с предпросмотром Swagger UI и проверкой задания",
+        page: "swagger",
+      },
+    ],
+  },
+  {
     id: "2026-11-30-rest-api",
     date: "2026-11-30",
     title: "У нас обновления",

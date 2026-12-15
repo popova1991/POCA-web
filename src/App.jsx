@@ -66,6 +66,8 @@ const Case6 = lazy(() => import("./pages/Case6"));
 const Case7 = lazy(() => import("./pages/Case7"));
 const Case8 = lazy(() => import("./pages/Case8"));
 
+const Swagger = lazy(() => import("./pages/Swagger"));
+
 const ARTICLE_PAGE_PREFIXES = [
   "bpmn_",
   "uml_",
@@ -194,7 +196,8 @@ export default function App() {
       "Кейс: «Монолит нужно разделить»",
       "Кейс: «Система работает, но пользователи жалуются»",
       "Кейс: «Новая система обработки заявок»",
-      "Кейс-встреча: «Изменение тарифа клиента»"
+      "Кейс-встреча: «Изменение тарифа клиента»",
+      "Swagger"
     ]
   };
 
@@ -340,6 +343,10 @@ export default function App() {
     ) {
       setPage("case8");
     }
+
+    if (item === "Swagger") {
+      setPage("swagger");
+    }
   };
 
 
@@ -406,6 +413,10 @@ export default function App() {
 
     if (page === "case8") {
       return <Case8 setPage={setPage} />;
+    }
+
+    if (page === "swagger") {
+      return <Swagger setPage={setPage} />;
     }
 
 
